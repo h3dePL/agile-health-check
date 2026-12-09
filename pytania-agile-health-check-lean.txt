@@ -1,0 +1,84 @@
+AGILE HEALTH CHECK — LEAN
+
+Propozycja modułu Lean do wykorzystania również przez zespoły pracujące w Scrumie lub Kanbanie.
+
+Zalecany okres oceny: ostatnie trzy miesiące.
+
+Skala odpowiedzi dla stwierdzeń:
+- Zdecydowanie się nie zgadzam
+- Raczej się nie zgadzam
+- Raczej się zgadzam
+- Zdecydowanie się zgadzam
+- Nie wiem / nie dotyczy
+
+1. Wartość dla klienta
+1. Wiem, kto jest odbiorcą pracy wykonywanej przez nasz Zespół.
+2. Rozumiem, jakie potrzeby lub problemy odbiorcy rozwiązujemy.
+3. Przed rozpoczęciem pracy wiemy, jaki efekt dla odbiorcy chcemy osiągnąć.
+4. Informacje zwrotne od odbiorców wpływają na decyzje o dalszej pracy.
+5. Sprawdzamy, czy dostarczone rozwiązania przynoszą oczekiwaną wartość.
+
+2. Strumień wartości
+Strumień wartości to wszystkie działania potrzebne, aby dostarczyć produkt lub usługę odbiorcy — od zgłoszenia potrzeby do jej zaspokojenia.
+
+1. Rozumiem, przez jakie etapy przechodzi praca od zgłoszenia potrzeby do dostarczenia jej odbiorcy.
+2. Wiemy, które osoby lub zespoły uczestniczą w dostarczaniu wartości.
+3. Widzimy, gdzie w procesie praca czeka lub jest przekazywana między zespołami.
+4. Współpracujemy z innymi zespołami, aby usprawniać cały proces, a nie tylko jego część wykonywaną przez nas.
+5. Regularnie sprawdzamy, czy poszczególne etapy procesu są potrzebne i pomagają dostarczyć wartość.
+
+3. Marnotrawstwo
+Marnotrawstwo to działania, opóźnienia lub efekty pracy, które niepotrzebnie zużywają zasoby, nie przybliżając nas do wartości dla odbiorcy.
+
+1. Potrafimy wskazać działania, które niepotrzebnie wydłużają naszą pracę.
+2. Ograniczamy oczekiwanie na decyzje, akceptacje, informacje lub inne zespoły.
+3. Unikamy wykonywania pracy, której potrzeba lub wartość nie została potwierdzona.
+4. Ograniczamy poprawki wynikające z błędów lub niejasnych ustaleń.
+5. Upraszczamy zbędne spotkania, raporty i działania administracyjne.
+
+4. Przepływ i rozpoczynanie pracy
+1. Praca i jej aktualny status są widoczne dla wszystkich zaangażowanych osób.
+2. Rozpoczynamy nową pracę, biorąc pod uwagę nasze aktualne możliwości.
+3. Dbamy o kończenie rozpoczętej pracy, zanim podejmiemy kolejne zadania.
+4. Dzielimy pracę na części, które można dostarczyć i zweryfikować bez niepotrzebnej zwłoki.
+5. Gdy praca się blokuje, podejmujemy działania, aby przywrócić jej przepływ.
+
+5. Jakość i rozwiązywanie problemów
+1. Wiemy, jakie warunki musi spełniać nasza praca, aby można było uznać ją za ukończoną.
+2. Problemy z jakością są zauważane i zgłaszane możliwie wcześnie.
+3. Gdy pojawia się powtarzający się problem, szukamy jego przyczyn, a nie tylko usuwamy objawy.
+4. Wyciągamy wnioski z błędów i wykorzystujemy je, aby ograniczyć ich powtarzanie.
+5. Mamy możliwość poświęcenia czasu na poprawę jakości i zapobieganie problemom.
+
+6. Ciągłe doskonalenie
+1. Regularnie rozmawiamy o tym, co utrudnia nam dostarczanie wartości.
+2. Osoby wykonujące pracę mają wpływ na sposób jej usprawniania.
+3. Wprowadzamy zmiany w procesie na podstawie zaobserwowanych problemów.
+4. Sprawdzamy, czy wprowadzone usprawnienia przyniosły oczekiwany efekt.
+5. Dzielimy się wnioskami z eksperymentów i wykorzystujemy je w dalszej pracy.
+
+7. Ludzie, współpraca i przywództwo
+1. Mogę zgłosić problem lub pomysł na usprawnienie bez obawy przed negatywnymi konsekwencjami.
+2. Wiedza i doświadczenie osób wykonujących pracę są wykorzystywane przy podejmowaniu decyzji o procesie.
+3. Mamy przestrzeń do rozwijania umiejętności potrzebnych do wykonywania pracy.
+4. Osoby pełniące funkcje liderskie pomagają usuwać przeszkody, których Zespół nie może rozwiązać samodzielnie.
+5. Obciążenie pracą pozwala nam utrzymywać jakość i pracować w sposób możliwy do utrzymania w dłuższym czasie.
+
+8. Pomiar i uczenie się
+1. Wiemy, po czym poznamy, że dostarczamy wartość odbiorcy.
+2. Korzystamy z informacji o czasie oczekiwania lub czasie realizacji, aby lepiej rozumieć nasz proces.
+3. Obserwujemy problemy z jakością i wykorzystujemy te informacje do usprawnień.
+4. Omawiamy dane o pracy wspólnie z osobami, których one dotyczą.
+5. Wykorzystujemy pomiary do uczenia się i usprawniania procesu, a nie do obwiniania poszczególnych osób.
+
+9. Pytania otwarte
+1. Co najbardziej utrudnia nam dostarczanie wartości odbiorcy?
+2. Gdzie w naszym procesie widzisz największe niepotrzebne oczekiwanie lub dodatkową pracę?
+3. Jakie jedno usprawnienie warto przetestować w najbliższym czasie?
+4. Co już działa dobrze i warto to zachować?
+
+ŹRÓDŁA
+- Lean Enterprise Institute — What is Lean?: https://www.lean.org/explore-lean/what-is-lean/
+- Lean Enterprise Institute — Lean Thinking and Practice: https://www.lean.org/lexicon-terms/lean-thinking-and-practice/
+- Lean Enterprise Institute — Value Stream Mapping: https://www.lean.org/lexicon-terms/value-stream-mapping/
+- Atlassian — What is Lean methodology?: https://www.atlassian.com/agile/project-management/lean-methodology
