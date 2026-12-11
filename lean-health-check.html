@@ -53,8 +53,10 @@
     .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
     nav { position: sticky; top: 24px; }
     nav h2 { margin: 0 0 12px; color: #68758a; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-    nav a { display: block; padding: 8px 10px; border-radius: 6px; color: #536177; font-size: 14px; text-decoration: none; }
+    nav a, .nav-unavailable { display: block; padding: 8px 10px; border-radius: 6px; color: #536177; font-size: 14px; text-decoration: none; }
     nav a:hover, nav a:focus-visible { background: #e9efff; color: #1d49b5; }
+    .nav-unavailable { color: #68758a; }
+    .nav-status { display: block; font-size: 12px; }
     .section { margin-bottom: 20px; padding: 28px; background: #fff; border: 1px solid #e3e8f0; border-radius: 12px; }
     .section-number { color: #2457d6; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
     .section h2 { margin: 4px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -.02em; }
@@ -101,7 +103,7 @@
       .brand-mark { width: 32px; height: 32px; }
       .layout { display: block; }
       nav { position: static; margin-bottom: 24px; }
-      nav a { display: inline-block; }
+      nav a, .nav-unavailable { display: inline-block; vertical-align: top; }
       .section { padding: 20px; }
       .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -119,6 +121,7 @@
     [data-theme="dark"] .language-switch button[aria-pressed="true"] { background: #2457d6; color: #fff; }
     [data-theme="dark"] .eyebrow, [data-theme="dark"] .section-number, [data-theme="dark"] .role a, [data-theme="dark"] footer a { color: #a9c1ff; }
     [data-theme="dark"] .intro, [data-theme="dark"] .role, [data-theme="dark"] .progress-heading span:last-child, [data-theme="dark"] nav a, [data-theme="dark"] nav h2, [data-theme="dark"] .section-description, [data-theme="dark"] .choice, [data-theme="dark"] .footer-note, [data-theme="dark"] .stat span, [data-theme="dark"] .muted, [data-theme="dark"] .result-note, [data-theme="dark"] .insights ul, [data-theme="dark"] .breakdown, [data-theme="dark"] .personal-answer, [data-theme="dark"] footer { color: #c1ccdc; }
+    [data-theme="dark"] .nav-unavailable { color: #94a3b8; }
     [data-theme="dark"] .info-notice { background: #253247; border-color: #52647e; color: #cbdcff; }
     [data-theme="dark"] .demo-notice { background: #39272d; border-color: #7c4f55; color: #ffc4c4; }
     [data-theme="dark"] .choice, [data-theme="dark"] textarea, [data-theme="dark"] details, [data-theme="dark"] fieldset { border-color: #43536b; }
@@ -154,10 +157,11 @@
     <p class="intro" data-en="Assess how your team delivers value, solves problems, and improves its work. Answer with the last three months in mind.">Przyjrzyj się temu, jak Twój zespół dostarcza wartość, rozwiązuje problemy i usprawnia swoją pracę. Odpowiadaj w odniesieniu do ostatnich trzech miesięcy.</p>
     <p class="role" id="selected-role" hidden></p>
     <div class="info-notice"><strong data-en="You don't have to answer everything.">Nie musisz odpowiadać na wszystko.</strong> <span data-en="You can skip any statements and finish the survey immediately. The open question is optional. Responses stay on this page: they are not sent or saved and disappear after refreshing or leaving the page, including after changing your role.">Możesz pominąć dowolne stwierdzenia i od razu przejść do zakończenia ankiety. Pytanie otwarte jest opcjonalne. Odpowiedzi pozostają na tej stronie: nie są wysyłane ani zapisywane i znikną po jej odświeżeniu lub opuszczeniu, także przy zmianie roli.</span></div>
+    <p class="footer-note" data-en="In this demonstration, only areas 1 and 9 are available.">W tej wersji demonstracyjnej dostępne są tylko obszary 1 i 9.</p>
     <div class="progress-card">
       <div class="progress-details">
-        <div class="progress-heading"><label for="progress" data-en="Survey progress">Postęp ankiety</label><span id="progress-text">0 z 40 odpowiedzi</span></div>
-        <progress id="progress" value="0" max="40">0 z 40</progress>
+        <div class="progress-heading"><label for="progress" data-en="Survey progress">Postęp ankiety</label><span id="progress-text">0 z 5 odpowiedzi</span></div>
+        <progress id="progress" value="0" max="5">0 z 5</progress>
       </div>
     </div>
     <div class="layout">
@@ -165,7 +169,6 @@
       <form id="survey">
         <noscript data-en="Enable JavaScript in your browser to display the questions.">Włącz JavaScript w przeglądarce, aby wyświetlić pytania.</noscript>
         <button type="submit" class="button" id="finish" hidden data-en="Finish survey">Zakończ ankietę</button>
-        <p class="footer-note" data-en="You can finish the survey without answering every statement. Open questions are optional and are not included in the progress count.">Możesz zakończyć ankietę bez odpowiedzi na wszystkie stwierdzenia. Pytania otwarte są opcjonalne i nie są uwzględniane w liczniku postępu.</p>
       </form>
     </div>
     </div>
@@ -512,7 +515,7 @@
       const progressText = document.querySelector("#progress-text");
       if (progressText) {
         const count = document.querySelector("#survey").querySelectorAll('input[type="radio"]:checked').length;
-        progressText.textContent = language === 'en' ? `${count} of 40 responses` : `${count} z 40 odpowiedzi`;
+        progressText.textContent = language === 'en' ? `${count} of ${total} responses` : `${count} z ${total} odpowiedzi`;
       }
       try { localStorage.setItem('language', language); } catch (error) { console.warn('Unable to save language preference:', error); }
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -532,22 +535,34 @@
     const navigation = document.querySelector("#navigation");
     const progress = document.querySelector("#progress");
     const progressText = document.querySelector("#progress-text");
-    const total = sections.filter(section => !section.open).reduce((count, section) => count + section.questions.length, 0);
+    const availableSection = (sectionIndex) => sectionIndex === 0 || sectionIndex === sections.length - 1;
+    const total = sections.reduce((count, section, sectionIndex) => count + (availableSection(sectionIndex) && !section.open ? section.questions.length : 0), 0);
     progress.max = total;
 
     sections.forEach((section, sectionIndex) => {
       const id = `obszar-${sectionIndex + 1}`;
-      const link = document.createElement("a");
-      link.href = `#${id}`;
+      const available = availableSection(sectionIndex);
+      const link = document.createElement(available ? "a" : "span");
+      if (available) link.href = `#${id}`;
+      else link.className = "nav-unavailable";
       link.textContent = `${sectionIndex + 1}. ${section.title}`;
+      if (!available) {
+        const status = document.createElement("span");
+        status.className = "nav-status";
+        status.textContent = "Niedostępny";
+        status.dataset.en = "Unavailable";
+        link.append(status);
+      }
       navigation.append(link);
 
+      if (!available) return;
       const card = document.createElement("section");
       card.className = "section";
       card.id = id;
       const number = document.createElement("div");
       number.className = "section-number";
       number.textContent = `Obszar ${sectionIndex + 1}`;
+      number.dataset.en = `Area ${sectionIndex + 1}`;
       const heading = document.createElement("h2");
       heading.textContent = section.title;
       card.append(number, heading);
@@ -651,6 +666,7 @@
       const personal = document.querySelector("#personal-results");
       personal.replaceChildren();
       sections.forEach((section, sectionIndex) => {
+        if (!availableSection(sectionIndex)) return;
         const details = element("details");
         details.append(element("summary", section.title));
         section.questions.forEach((question, questionIndex) => {
