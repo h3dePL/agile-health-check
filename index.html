@@ -30,13 +30,29 @@
       overflow: hidden;
       padding: 48px 24px 120px;
       background: radial-gradient(ellipse at 50% 42%, #fff 0%, #f5f7fb 65%);
+      color: inherit;
+      text-decoration: none;
     }
+    .welcome:focus-visible { outline: 2px solid #2457d6; outline-offset: -6px; }
     .welcome-brand { text-align: center; }
-    .welcome-mark {
+    .mark-area {
       display: block;
       width: clamp(110px, 20vw, 160px);
-      height: auto;
       margin: 0 auto 24px;
+    }
+    .mark-motion {
+      display: block;
+      transition: transform .25s ease-out;
+    }
+    .mark-area:hover .mark-motion {
+      transform: translate(var(--move-x, 0px), var(--move-y, 0px)) scale(1.15);
+    }
+    .mark-spin { display: block; animation: spin-mark 4s linear infinite paused; }
+    .mark-area:hover .mark-spin { animation-play-state: running; }
+    .welcome-mark {
+      display: block;
+      width: 100%;
+      height: auto;
       animation: reveal-mark 1.2s cubic-bezier(.2, .7, .2, 1) both;
     }
     h1 {
@@ -65,7 +81,6 @@
       transition: color .2s;
     }
     .enter:hover { color: #2457d6; }
-    .enter:focus-visible { outline: 2px solid #2457d6; outline-offset: 3px; }
     .enter-arrow { font-size: 18px; line-height: 1; transition: transform .2s; }
     .enter:hover .enter-arrow { transform: translateX(4px); }
     @keyframes reveal-mark {
@@ -76,30 +91,51 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes spin-mark {
+      to { transform: rotate(360deg); }
+    }
     :root[data-theme="dark"] { color-scheme: dark; color: #e8edf7; background: #101725; }
     [data-theme="dark"] .welcome { background: radial-gradient(ellipse at 50% 42%, #1b2536 0%, #101725 70%); }
     [data-theme="dark"] .enter { color: #c1ccdc; }
     [data-theme="dark"] .enter:hover { color: #a9c1ff; }
-    [data-theme="dark"] .enter:focus-visible { outline-color: #b6cbff; }
+    [data-theme="dark"] .welcome:focus-visible { outline-color: #b6cbff; }
     @media (prefers-reduced-motion: reduce) {
-      .welcome-mark, h1, .enter { animation: none; }
-      .enter, .enter-arrow { transition: none; }
-      .enter:hover .enter-arrow { transform: none; }
+      .welcome-mark, .mark-spin, h1, .enter { animation: none; }
+      .enter, .enter-arrow, .mark-motion { transition: none; }
+      .enter:hover .enter-arrow, .mark-area:hover .mark-motion { transform: none; }
     }
   </style>
 </head>
 <body>
-  <main class="welcome">
-    <div class="welcome-brand">
-      <img class="welcome-mark" src="logo-mark.svg" alt="">
-      <h1>Agile Health Check</h1>
-    </div>
-    <a class="enter" href="ankiety.html" aria-label="Wejdź — wybierz ankietę">Enter <span class="enter-arrow" aria-hidden="true">→</span></a>
+  <main>
+    <a class="welcome" href="ankiety.html" aria-label="Wejdź — wybierz ankietę">
+      <div class="welcome-brand">
+        <span class="mark-area"><span class="mark-motion"><span class="mark-spin"><img class="welcome-mark" src="logo-mark.svg" alt=""></span></span></span>
+        <h1>Agile Health Check</h1>
+      </div>
+      <span class="enter"><span class="enter-label">Kliknij w dowolnym miejscu</span> <span class="enter-arrow" aria-hidden="true">→</span></span>
+    </a>
   </main>
   <script>
     if (document.documentElement.lang === 'en') {
-      document.querySelector('.enter').setAttribute('aria-label', 'Enter — choose a survey');
+      document.querySelector('.welcome').setAttribute('aria-label', 'Enter — choose a survey');
+      document.querySelector('.enter-label').textContent = 'Click anywhere';
     }
+
+    const markArea = document.querySelector('.mark-area');
+    const markMotion = document.querySelector('.mark-motion');
+    markArea.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = markArea.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      markMotion.style.setProperty('--move-x', `${x * 12}px`);
+      markMotion.style.setProperty('--move-y', `${y * 12}px`);
+    });
+    markArea.addEventListener('pointerleave', () => {
+      markMotion.style.removeProperty('--move-x');
+      markMotion.style.removeProperty('--move-y');
+    });
   </script>
 </body>
 </html>
