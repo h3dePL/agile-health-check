@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lean Health Check</title>
+  <title data-en="Lean Health Check">Lean Health Check</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {
+      console.warn('Unable to load theme preference:', error);
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -18,10 +25,18 @@
     [hidden] { display: none !important; }
     body { margin: 0; line-height: 1.5; }
     .topbar { background: #fff; border-bottom: 1px solid #e3e8f0; }
-    .topbar-inner { max-width: 1024px; margin: auto; padding: 18px 24px; font-size: 15px; font-weight: 700; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1024px; margin: auto; padding: 18px 24px; font-size: 15px; font-weight: 700; }
     .topbar-inner a { color: inherit; text-decoration: none; }
     .topbar-inner a:focus-visible { outline: 2px solid #2457d6; outline-offset: 4px; }
     .logo { display: inline-block; padding: 4px 14px; border: 3px solid #2457d6; border-radius: 12px; color: #2457d6; font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 500; line-height: 1.3; }
+    .header-controls { display: flex; gap: 4px; padding: 3px; border: 1px solid #e3e8f0; border-radius: 999px; background: #f8faff; }
+    .language-switch { display: flex; gap: 4px; }
+    .language-switch button, .theme-toggle { display: grid; place-items: center; min-width: 38px; height: 32px; padding: 5px 10px; border: 0; border-radius: 999px; background: transparent; color: #536177; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { background: #2457d6; color: #fff; }
+    .language-switch button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid #2457d6; outline-offset: 2px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-icon-sun, [data-theme="dark"] .theme-icon-moon { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
     main { max-width: 1024px; margin: 0 auto; padding: 44px 24px 80px; }
     .eyebrow { color: #2457d6; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     h1 { margin: 8px 0 12px; font-size: clamp(30px, 4vw, 40px); line-height: 1.2; letter-spacing: -.03em; }
@@ -96,70 +111,120 @@
     }
     footer { max-width: 1024px; margin: 0 auto; padding: 24px; text-align: center; border-top: 1px solid #e3e8f0; color: #647187; font-size: 13px; }
     footer a { color: #2457d6; }
+    :root[data-theme="dark"] { color-scheme: dark; color: #e8edf7; background: #101725; }
+    [data-theme="dark"] .topbar, [data-theme="dark"] .progress-card, [data-theme="dark"] .section, [data-theme="dark"] .stat { background: #1b2536; border-color: #35445a; }
+    [data-theme="dark"] .logo { color: #9eb9ff; }
+    [data-theme="dark"] .header-controls { background: #111a29; border-color: #43536b; }
+    [data-theme="dark"] .language-switch button, [data-theme="dark"] .theme-toggle { color: #d3dded; }
+    [data-theme="dark"] .language-switch button[aria-pressed="true"] { background: #2457d6; color: #fff; }
+    [data-theme="dark"] .eyebrow, [data-theme="dark"] .section-number, [data-theme="dark"] .role a, [data-theme="dark"] footer a { color: #a9c1ff; }
+    [data-theme="dark"] .intro, [data-theme="dark"] .role, [data-theme="dark"] .progress-heading span:last-child, [data-theme="dark"] nav a, [data-theme="dark"] nav h2, [data-theme="dark"] .section-description, [data-theme="dark"] .choice, [data-theme="dark"] .footer-note, [data-theme="dark"] .stat span, [data-theme="dark"] .muted, [data-theme="dark"] .result-note, [data-theme="dark"] .insights ul, [data-theme="dark"] .breakdown, [data-theme="dark"] .personal-answer, [data-theme="dark"] footer { color: #c1ccdc; }
+    [data-theme="dark"] .info-notice { background: #253247; border-color: #52647e; color: #cbdcff; }
+    [data-theme="dark"] .demo-notice { background: #39272d; border-color: #7c4f55; color: #ffc4c4; }
+    [data-theme="dark"] .choice, [data-theme="dark"] textarea, [data-theme="dark"] details, [data-theme="dark"] fieldset { border-color: #43536b; }
+    [data-theme="dark"] .choice:hover { background: #253247; border-color: #52647e; }
+    [data-theme="dark"] .choice:has(input:checked) { background: #293d5c; border-color: #88aaff; color: #cbdcff; }
+    [data-theme="dark"] textarea { background: #111a29; color: #e8edf7; }
+    [data-theme="dark"] .result-bar, [data-theme="dark"] progress::-webkit-progress-bar { background: #35445a; }
+    [data-theme="dark"] .breakdown p { color: #eef3fb; }
+    [data-theme="dark"] footer { border-color: #35445a; }
+    [data-theme="dark"] .topbar-inner a:focus-visible, [data-theme="dark"] .button:focus-visible, [data-theme="dark"] summary:focus-visible, [data-theme="dark"] textarea:focus-visible, [data-theme="dark"] input:focus-visible { outline-color: #b6cbff; }
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="topbar-inner"><a href="index.html"><span class="logo">Agile Health Check</span></a></div></header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html"><span class="logo">Agile Health Check</span></a>
+      <div class="header-controls">
+        <div class="language-switch" role="group" aria-label="Język strony" data-en-aria-label="Page language">
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Włącz ciemny motyw" title="Włącz ciemny motyw">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
   <main>
     <div id="survey-view">
-    <div class="eyebrow">Ankieta zespołowa · Lean</div>
+    <div class="eyebrow" data-en="Team survey · Lean">Ankieta zespołowa · Lean</div>
     <h1>Lean Health Check</h1>
-    <p class="intro">Przyjrzyj się temu, jak Twój zespół dostarcza wartość, rozwiązuje problemy i usprawnia swoją pracę. Odpowiadaj w odniesieniu do ostatnich trzech miesięcy.</p>
+    <p class="intro" data-en="Assess how your team delivers value, solves problems, and improves its work. Answer with the last three months in mind.">Przyjrzyj się temu, jak Twój zespół dostarcza wartość, rozwiązuje problemy i usprawnia swoją pracę. Odpowiadaj w odniesieniu do ostatnich trzech miesięcy.</p>
     <p class="role" id="selected-role" hidden></p>
-    <div class="info-notice"><strong>Nie musisz odpowiadać na wszystko.</strong> Możesz pominąć dowolne stwierdzenia i od razu przejść do zakończenia ankiety. Pytanie otwarte jest opcjonalne. Odpowiedzi pozostają na tej stronie: nie są wysyłane ani zapisywane i znikną po jej odświeżeniu lub opuszczeniu, także przy zmianie roli.</div>
+    <div class="info-notice"><strong data-en="You don't have to answer everything.">Nie musisz odpowiadać na wszystko.</strong> <span data-en="You can skip any statements and finish the survey immediately. The open question is optional. Responses stay on this page: they are not sent or saved and disappear after refreshing or leaving the page, including after changing your role.">Możesz pominąć dowolne stwierdzenia i od razu przejść do zakończenia ankiety. Pytanie otwarte jest opcjonalne. Odpowiedzi pozostają na tej stronie: nie są wysyłane ani zapisywane i znikną po jej odświeżeniu lub opuszczeniu, także przy zmianie roli.</span></div>
     <div class="progress-card">
       <div class="progress-details">
-        <div class="progress-heading"><label for="progress">Postęp ankiety</label><span id="progress-text">0 z 40 odpowiedzi</span></div>
+        <div class="progress-heading"><label for="progress" data-en="Survey progress">Postęp ankiety</label><span id="progress-text">0 z 40 odpowiedzi</span></div>
         <progress id="progress" value="0" max="40">0 z 40</progress>
       </div>
     </div>
     <div class="layout">
-      <nav aria-label="Obszary ankiety"><h2>Obszary</h2><div id="navigation"></div></nav>
+      <nav aria-label="Obszary ankiety" data-en-aria-label="Survey areas"><h2 data-en="Areas">Obszary</h2><div id="navigation"></div></nav>
       <form id="survey">
-        <noscript>Włącz JavaScript w przeglądarce, aby wyświetlić pytania.</noscript>
-        <button type="submit" class="button" id="finish" hidden>Zakończ ankietę</button>
-        <p class="footer-note">Możesz zakończyć ankietę bez odpowiedzi na wszystkie stwierdzenia. Pytania otwarte są opcjonalne i nie są uwzględniane w liczniku postępu.</p>
+        <noscript data-en="Enable JavaScript in your browser to display the questions.">Włącz JavaScript w przeglądarce, aby wyświetlić pytania.</noscript>
+        <button type="submit" class="button" id="finish" hidden data-en="Finish survey">Zakończ ankietę</button>
+        <p class="footer-note" data-en="You can finish the survey without answering every statement. Open questions are optional and are not included in the progress count.">Możesz zakończyć ankietę bez odpowiedzi na wszystkie stwierdzenia. Pytania otwarte są opcjonalne i nie są uwzględniane w liczniku postępu.</p>
       </form>
     </div>
     </div>
     <div id="results-view" hidden>
-      <div class="eyebrow">Lean Health Check · wersja demonstracyjna</div>
-      <h1 id="results-title" tabindex="-1">Przykładowe podsumowanie</h1>
-      <div class="demo-notice"><strong>Dane fikcyjne.</strong> Wyniki przedstawiają przykładową grupę 50 osób. Twoje odpowiedzi nie są wysyłane i nie wpływają na te wyniki.</div>
+      <div class="eyebrow" data-en="Lean Health Check · demonstration version">Lean Health Check · wersja demonstracyjna</div>
+      <h1 id="results-title" tabindex="-1" data-en="Example summary">Przykładowe podsumowanie</h1>
+      <div class="demo-notice"><strong data-en="Fictional data.">Dane fikcyjne.</strong> <span data-en="The results represent an example group of 50 people. Your responses are not sent and do not affect these results.">Wyniki przedstawiają przykładową grupę 50 osób. Twoje odpowiedzi nie są wysyłane i nie wpływają na te wyniki.</span></div>
       <div class="stats">
-        <div class="stat"><strong>50</strong><span>uczestników</span></div>
-        <div class="stat"><strong>2</strong><span>Product Ownerów</span></div>
-        <div class="stat"><strong>48</strong><span>Developerów</span></div>
+        <div class="stat"><strong>50</strong><span data-en="participants">uczestników</span></div>
+        <div class="stat"><strong>2</strong><span data-en="Product Owners">Product Ownerów</span></div>
+        <div class="stat"><strong>48</strong><span data-en="Developers">Developerów</span></div>
       </div>
       <section class="section">
-        <h2>Wyniki obszarów</h2>
-        <p class="section-description">Odsetek odpowiedzi „raczej się zgadzam” i „zdecydowanie się zgadzam” wśród odpowiedzi innych niż „nie wiem / nie dotyczy”. Wynik obszaru obejmuje wszystkie odpowiedzi na jego 5 stwierdzeń.</p>
+        <h2 data-en="Area results">Wyniki obszarów</h2>
+        <p class="section-description" data-en='Percentage of "rather agree" and "strongly agree" responses among answers other than "don't know / not applicable". Each area result covers all 5 statements.'>Odsetek odpowiedzi „raczej się zgadzam” i „zdecydowanie się zgadzam” wśród odpowiedzi innych niż „nie wiem / nie dotyczy”. Wynik obszaru obejmuje wszystkie odpowiedzi na jego 5 stwierdzeń.</p>
         <div id="area-results"></div>
       </section>
       <section class="section">
-        <h2>Obszary do omówienia</h2>
-        <p class="section-description">Przykładowe obserwacje oparte wyłącznie na danych demonstracyjnych.</p>
+        <h2 data-en="Areas to discuss">Obszary do omówienia</h2>
+        <p class="section-description" data-en="Example observations based solely on demonstration data.">Przykładowe obserwacje oparte wyłącznie na danych demonstracyjnych.</p>
         <div class="insights">
-          <div><h3>Mocniejsze strony</h3><ul id="strengths"></ul></div>
-          <div><h3>Warto przyjrzeć się bliżej</h3><ul id="opportunities"></ul></div>
+          <div><h3 data-en="Strengths">Mocniejsze strony</h3><ul id="strengths"></ul></div>
+          <div><h3 data-en="Worth examining more closely">Warto przyjrzeć się bliżej</h3><ul id="opportunities"></ul></div>
         </div>
       </section>
       <section class="section">
-        <h2>Szczegóły odpowiedzi</h2>
-        <p class="section-description">Liczby pokazują fikcyjny rozkład odpowiedzi 50 osób na każde stwierdzenie. Wyników nie dzielimy według ról ze względu na małą liczbę Product Ownerów.</p>
+        <h2 data-en="Response details">Szczegóły odpowiedzi</h2>
+        <p class="section-description" data-en="The numbers show the fictional distribution of 50 people's answers for each statement. Results are not split by role because there are only two Product Owners.">Liczby pokazują fikcyjny rozkład odpowiedzi 50 osób na każde stwierdzenie. Wyników nie dzielimy według ról ze względu na małą liczbę Product Ownerów.</p>
         <div id="details-results"></div>
       </section>
       <section class="section">
-        <h2>Twoje odpowiedzi</h2>
-        <p class="section-description">Widoczne tylko w tej sesji strony. Pominięte stwierdzenia oznaczono jako „Brak odpowiedzi”.</p>
+        <h2 data-en="Your responses">Twoje odpowiedzi</h2>
+        <p class="section-description" data-en='Visible only in this page session. Skipped statements are marked "No response".'>Widoczne tylko w tej sesji strony. Pominięte stwierdzenia oznaczono jako „Brak odpowiedzi”.</p>
         <div id="personal-results"></div>
       </section>
-      <button type="button" class="button" id="back-to-survey">Wróć do ankiety</button>
-      <p class="footer-note">Po odświeżeniu lub opuszczeniu strony Twoje odpowiedzi zostaną utracone.</p>
+      <button type="button" class="button" id="back-to-survey" data-en="Back to survey">Wróć do ankiety</button>
+      <p class="footer-note" data-en="Your responses will be lost after refreshing or leaving the page.">Po odświeżeniu lub opuszczeniu strony Twoje odpowiedzi zostaną utracone.</p>
     </div>
   </main>
-  <footer>Autor: Adam Cygan<br><a href="https://www.adamcygan.pl/" target="_blank" rel="noopener">Zobacz case study produktu (nowa karta) →</a></footer>
+  <footer><span data-en="Author: Adam Cygan">Autor: Adam Cygan</span><br><a href="https://www.adamcygan.pl/" target="_blank" rel="noopener" data-en="View the product case study (new tab) →">Zobacz case study produktu (nowa karta) →</a></footer>
   <script>
+    const languageButtons = document.querySelectorAll('[data-language]');
+    const themeToggle = document.querySelector('.theme-toggle');
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      const isEnglish = document.documentElement.lang === 'en';
+      const label = isEnglish ? (isDark ? 'Switch to light theme' : 'Switch to dark theme') : (isDark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch (error) { console.warn('Unable to save theme preference:', error); }
+    });
+
     const sections = [
       {
         title: "Wartość dla klienta",
@@ -251,11 +316,212 @@
         ]
       }
     ];
+    const enSections = [
+      {
+        title: "Customer value",
+        questions: [
+          "I know who receives the work performed by our team.",
+          "I understand what needs or problems of the customer we solve.",
+          "Before starting work, we know what outcome for the customer we want to achieve.",
+          "Feedback from customers influences decisions about further work.",
+          "We check whether delivered solutions provide the expected value."
+        ]
+      },
+      {
+        title: "Value stream",
+        description: "A value stream includes all activities needed to deliver a product or service to the customer—from recognizing a need until it is fulfilled.",
+        questions: [
+          "I understand the stages work goes through from recognizing a need to delivering it to the customer.",
+          "We know which people or teams participate in delivering value.",
+          "We can see where work waits or is handed off between teams in the process.",
+          "We collaborate with other teams to improve the whole process, not only our team's part.",
+          "We regularly check whether individual process stages are necessary and help deliver value."
+        ]
+      },
+      {
+        title: "Waste",
+        description: "Waste is activity, delays, or work effects that unnecessarily consume resources without bringing us closer to customer value.",
+        questions: [
+          "We can identify activities that unnecessarily lengthen our work.",
+          "We reduce waiting for decisions, approvals, information, or other teams.",
+          "We avoid work whose need or value has not been confirmed.",
+          "We reduce rework caused by defects or unclear agreements.",
+          "We simplify unnecessary meetings, reports, and administrative activities."
+        ]
+      },
+      {
+        title: "Flow and starting work",
+        questions: [
+          "Work and its current status are visible to everyone involved.",
+          "We start new work taking our current capacity into account.",
+          "We finish work already started before taking on additional tasks.",
+          "We split work into parts that can be delivered and verified without unnecessary delay.",
+          "When work becomes blocked, we take action to restore its flow."
+        ]
+      },
+      {
+        title: "Quality and problem solving",
+        questions: [
+          "We know which conditions our work must meet before it can be considered complete.",
+          "Quality problems are noticed and reported as early as possible.",
+          "When a recurring problem appears, we seek its causes rather than only removing symptoms.",
+          "We learn from defects and use those lessons to prevent repetition.",
+          "We have time to improve quality and prevent problems."
+        ]
+      },
+      {
+        title: "Continuous improvement",
+        questions: [
+          "We regularly discuss what prevents us from delivering value.",
+          "People doing the work influence how it can be improved.",
+          "We change the process based on observed problems.",
+          "We check whether improvements achieved the expected effect.",
+          "We share lessons from experiments and apply them in further work."
+        ]
+      },
+      {
+        title: "People, collaboration, and leadership",
+        questions: [
+          "I can raise a problem or improvement idea without fear of negative consequences.",
+          "Knowledge and experience of the people doing the work are used in process decisions.",
+          "We have space to develop the skills needed to do the work.",
+          "People in leadership roles help remove obstacles the team cannot solve on its own.",
+          "Our workload allows us to maintain quality and work sustainably over time."
+        ]
+      },
+      {
+        title: "Measurement and learning",
+        questions: [
+          "We know how we will recognize that we deliver value to the customer.",
+          "We use information about waiting time or lead time to better understand our process.",
+          "We observe quality problems and use that information for improvement.",
+          "We discuss work data with the people affected by it.",
+          "We use measurements to learn and improve the process, not to blame individuals."
+        ]
+      },
+      {
+        title: "Open questions",
+        open: true,
+        questions: [
+          "What is one improvement worth testing in the near future?"
+        ]
+      }
+    ];
     const answers = ["Zdecydowanie się nie zgadzam", "Raczej się nie zgadzam", "Raczej się zgadzam", "Zdecydowanie się zgadzam", "Nie wiem / nie dotyczy"];
+    const enAnswers = ["Strongly disagree", "Rather disagree", "Rather agree", "Strongly agree", "Don't know / not applicable"];
+    const textTranslations = new Map();
+    sections.forEach((section, sectionIndex) => {
+      textTranslations.set(section.title, enSections[sectionIndex].title);
+      textTranslations.set(enSections[sectionIndex].title, section.title);
+      if (section.description) {
+        textTranslations.set(section.description, enSections[sectionIndex].description);
+        textTranslations.set(enSections[sectionIndex].description, section.description);
+      }
+      section.questions.forEach((question, questionIndex) => {
+        const enQuestion = enSections[sectionIndex].questions[questionIndex];
+        textTranslations.set(question, enQuestion);
+        textTranslations.set(enQuestion, question);
+      });
+    });
+    answers.forEach((answer, answerIndex) => {
+      textTranslations.set(answer, enAnswers[answerIndex]);
+      textTranslations.set(enAnswers[answerIndex], answer);
+    });
+    [
+      ["Postęp ankiety", "Survey progress"],
+      ["Obszary", "Areas"],
+      ["Zakończ ankietę", "Finish survey"],
+      ["Wróć do ankiety", "Back to survey"],
+      ["Brak odpowiedzi", "No response"],
+      ["Zmień rolę", "Change role"],
+      ["Wpisz odpowiedź (opcjonalnie)", "Enter an answer (optional)"],
+      ["uczestników", "participants"],
+      ["Product Ownerów", "Product Owners"],
+      ["Developerów", "Developers"],
+      ["Mocniejsze strony", "Strengths"],
+      ["Warto przyjrzeć się bliżej", "Worth examining more closely"]
+    ].forEach(([polish, english]) => {
+      textTranslations.set(polish, english);
+      textTranslations.set(english, polish);
+    });
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-en]').forEach(element => {
+        if (!element.dataset.pl) element.dataset.pl = element.textContent;
+        element.textContent = language === 'en' ? element.dataset.en : element.dataset.pl;
+      });
+      document.querySelectorAll('[data-en-aria-label]').forEach(element => {
+        if (!element.dataset.plAriaLabel) element.dataset.plAriaLabel = element.getAttribute('aria-label');
+        element.setAttribute('aria-label', language === 'en' ? element.dataset.enAriaLabel : element.dataset.plAriaLabel);
+      });
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(node => {
+        const text = node.textContent.trim();
+        if (textTranslations.has(text)) node.textContent = node.textContent.replace(text, textTranslations.get(text));
+        else {
+          sections.forEach((section, sectionIndex) => {
+            const enSection = enSections[sectionIndex];
+            if (language === "en") {
+              if (node.textContent.includes(section.title)) node.textContent = node.textContent.replaceAll(section.title, enSection.title);
+              if (section.description && node.textContent.includes(section.description)) node.textContent = node.textContent.replaceAll(section.description, enSection.description);
+              section.questions.forEach((question, questionIndex) => {
+                if (node.textContent.includes(question)) node.textContent = node.textContent.replaceAll(question, enSection.questions[questionIndex]);
+              });
+              answers.forEach((answer, answerIndex) => {
+                if (node.textContent.includes(answer)) node.textContent = node.textContent.replaceAll(answer, enAnswers[answerIndex]);
+              });
+            } else {
+              if (node.textContent.includes(enSection.title)) node.textContent = node.textContent.replaceAll(enSection.title, section.title);
+              if (section.description && node.textContent.includes(enSection.description)) node.textContent = node.textContent.replaceAll(enSection.description, section.description);
+              section.questions.forEach((question, questionIndex) => {
+                if (node.textContent.includes(enSection.questions[questionIndex])) node.textContent = node.textContent.replaceAll(enSection.questions[questionIndex], question);
+              });
+              answers.forEach((answer, answerIndex) => {
+                if (node.textContent.includes(enAnswers[answerIndex])) node.textContent = node.textContent.replaceAll(enAnswers[answerIndex], answer);
+              });
+            }
+          });
+        }
+        if (language === "en") {
+          node.textContent = node.textContent
+            .replace("Nie wiem / nie dotyczy:", "Don't know / not applicable:")
+            .replace(" pozytywnych odpowiedzi.", " positive responses.");
+        } else {
+          node.textContent = node.textContent
+            .replace("Don't know / not applicable:", "Nie wiem / nie dotyczy:")
+            .replace(" positive responses.", " pozytywnych odpowiedzi.");
+        }
+      });
+      const roleInfo = document.querySelector("#selected-role");
+      if (roleInfo) {
+        const roleText = roleInfo.childNodes[0];
+        if (roleText && roleText.nodeType === Node.TEXT_NODE) {
+          roleText.textContent = roleText.textContent
+            .replace(/^Twoja rola:/, "Your role:")
+            .replace(/^Your role:/, language === "en" ? "Your role:" : "Twoja rola:");
+        }
+      }
+      document.querySelectorAll("textarea").forEach(textarea => {
+        textarea.placeholder = language === "en" ? "Enter an answer (optional)" : "Wpisz odpowiedź (opcjonalnie)";
+      });
+      document.querySelector('.language-switch').setAttribute('aria-label', language === 'en' ? 'Page language' : 'Język strony');
+      languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+      const progressText = document.querySelector("#progress-text");
+      if (progressText) {
+        const count = document.querySelector("#survey").querySelectorAll('input[type="radio"]:checked').length;
+        progressText.textContent = language === 'en' ? `${count} of 40 responses` : `${count} z 40 odpowiedzi`;
+      }
+      try { localStorage.setItem('language', language); } catch (error) { console.warn('Unable to save language preference:', error); }
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    }
+    languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
     const selectedRole = new URLSearchParams(location.search).get("rola");
     if (selectedRole) {
       const roleInfo = document.querySelector("#selected-role");
-      roleInfo.append(document.createTextNode(`Twoja rola: ${selectedRole} · `));
+      roleInfo.append(document.createTextNode(document.documentElement.lang === "en" ? `Your role: ${selectedRole} · ` : `Twoja rola: ${selectedRole} · `));
       const changeRole = document.createElement("a");
       changeRole.href = "wybor-roli.html";
       changeRole.textContent = "Zmień rolę";
@@ -393,7 +659,9 @@
             ? survey.elements.namedItem(name)
             : survey.querySelector(`input[name="${name}"]:checked`);
           const value = input && input.value.trim();
-          const answer = value ? (section.open ? value : answers[Number(value) - 1]) : "Brak odpowiedzi";
+          const answer = value
+            ? (section.open ? value : (document.documentElement.lang === "en" ? enAnswers[Number(value) - 1] : answers[Number(value) - 1]))
+            : (document.documentElement.lang === "en" ? "No response" : "Brak odpowiedzi");
           details.append(element("p", question, "personal-question"), element("p", answer, "personal-answer"));
         });
         personal.append(details);
@@ -403,7 +671,7 @@
     survey.addEventListener("change", () => {
       const count = survey.querySelectorAll('input[type="radio"]:checked').length;
       progress.value = count;
-      progressText.textContent = `${count} z ${total} odpowiedzi`;
+      progressText.textContent = document.documentElement.lang === "en" ? `${count} of ${total} responses` : `${count} z ${total} odpowiedzi`;
     });
     survey.addEventListener("submit", event => {
       event.preventDefault();
@@ -418,6 +686,12 @@
       document.querySelector("#survey-view").hidden = false;
       finish.focus();
     });
+    try {
+      const savedLanguage = localStorage.getItem("language");
+      if (savedLanguage === "en" || savedLanguage === "pl") setLanguage(savedLanguage);
+    } catch (error) {
+      console.warn("Unable to load language preference:", error);
+    }
   </script>
 </body>
 </html>
