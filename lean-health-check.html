@@ -412,23 +412,24 @@
     ];
     const answers = ["Zdecydowanie się nie zgadzam", "Raczej się nie zgadzam", "Raczej się zgadzam", "Zdecydowanie się zgadzam", "Nie wiem / nie dotyczy"];
     const enAnswers = ["Strongly disagree", "Rather disagree", "Rather agree", "Strongly agree", "Don't know / not applicable"];
-    const textTranslations = new Map();
+    const polishToEnglish = new Map();
+    const englishToPolish = new Map();
     sections.forEach((section, sectionIndex) => {
-      textTranslations.set(section.title, enSections[sectionIndex].title);
-      textTranslations.set(enSections[sectionIndex].title, section.title);
+      polishToEnglish.set(section.title, enSections[sectionIndex].title);
+      englishToPolish.set(enSections[sectionIndex].title, section.title);
       if (section.description) {
-        textTranslations.set(section.description, enSections[sectionIndex].description);
-        textTranslations.set(enSections[sectionIndex].description, section.description);
+        polishToEnglish.set(section.description, enSections[sectionIndex].description);
+        englishToPolish.set(enSections[sectionIndex].description, section.description);
       }
       section.questions.forEach((question, questionIndex) => {
         const enQuestion = enSections[sectionIndex].questions[questionIndex];
-        textTranslations.set(question, enQuestion);
-        textTranslations.set(enQuestion, question);
+        polishToEnglish.set(question, enQuestion);
+        englishToPolish.set(enQuestion, question);
       });
     });
     answers.forEach((answer, answerIndex) => {
-      textTranslations.set(answer, enAnswers[answerIndex]);
-      textTranslations.set(enAnswers[answerIndex], answer);
+      polishToEnglish.set(answer, enAnswers[answerIndex]);
+      englishToPolish.set(enAnswers[answerIndex], answer);
     });
     [
       ["Postęp ankiety", "Survey progress"],
@@ -444,9 +445,13 @@
       ["Mocniejsze strony", "Strengths"],
       ["Warto przyjrzeć się bliżej", "Worth examining more closely"]
     ].forEach(([polish, english]) => {
-      textTranslations.set(polish, english);
-      textTranslations.set(english, polish);
+      polishToEnglish.set(polish, english);
+      englishToPolish.set(english, polish);
     });
+    polishToEnglish.set("Nie wiem / nie dotyczy", "Don't know / not applicable");
+    englishToPolish.set("Don't know / not applicable", "Nie wiem / nie dotyczy");
+    polishToEnglish.set("pozytywnych odpowiedzi", "positive responses");
+    englishToPolish.set("positive responses", "pozytywnych odpowiedzi");
 
     function setLanguage(language) {
       document.documentElement.lang = language;
@@ -462,41 +467,13 @@
       const textNodes = [];
       while (walker.nextNode()) textNodes.push(walker.currentNode);
       textNodes.forEach(node => {
-        const text = node.textContent.trim();
-        if (textTranslations.has(text)) node.textContent = node.textContent.replace(text, textTranslations.get(text));
-        else {
-          sections.forEach((section, sectionIndex) => {
-            const enSection = enSections[sectionIndex];
-            if (language === "en") {
-              if (node.textContent.includes(section.title)) node.textContent = node.textContent.replaceAll(section.title, enSection.title);
-              if (section.description && node.textContent.includes(section.description)) node.textContent = node.textContent.replaceAll(section.description, enSection.description);
-              section.questions.forEach((question, questionIndex) => {
-                if (node.textContent.includes(question)) node.textContent = node.textContent.replaceAll(question, enSection.questions[questionIndex]);
-              });
-              answers.forEach((answer, answerIndex) => {
-                if (node.textContent.includes(answer)) node.textContent = node.textContent.replaceAll(answer, enAnswers[answerIndex]);
-              });
-            } else {
-              if (node.textContent.includes(enSection.title)) node.textContent = node.textContent.replaceAll(enSection.title, section.title);
-              if (section.description && node.textContent.includes(enSection.description)) node.textContent = node.textContent.replaceAll(enSection.description, section.description);
-              section.questions.forEach((question, questionIndex) => {
-                if (node.textContent.includes(enSection.questions[questionIndex])) node.textContent = node.textContent.replaceAll(enSection.questions[questionIndex], question);
-              });
-              answers.forEach((answer, answerIndex) => {
-                if (node.textContent.includes(enAnswers[answerIndex])) node.textContent = node.textContent.replaceAll(enAnswers[answerIndex], answer);
-              });
-            }
-          });
-        }
-        if (language === "en") {
-          node.textContent = node.textContent
-            .replace("Nie wiem / nie dotyczy:", "Don't know / not applicable:")
-            .replace(" pozytywnych odpowiedzi.", " positive responses.");
-        } else {
-          node.textContent = node.textContent
-            .replace("Don't know / not applicable:", "Nie wiem / nie dotyczy:")
-            .replace(" positive responses.", " pozytywnych odpowiedzi.");
-        }
+        if (node.parentElement?.closest('[data-en]')) return;
+        const translations = language === "en" ? polishToEnglish : englishToPolish;
+        translations.forEach((translatedText, sourceText) => {
+          if (node.textContent.includes(sourceText)) {
+            node.textContent = node.textContent.replaceAll(sourceText, translatedText);
+          }
+        });
       });
       const roleInfo = document.querySelector("#selected-role");
       if (roleInfo) {

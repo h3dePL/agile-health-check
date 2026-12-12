@@ -165,7 +165,7 @@
       event.preventDefault();
       const selectedRole = role.value === "other" ? otherRole.value.trim() : role.value;
       if (!selectedRole) {
-        otherRole.setCustomValidity("Podaj swoją rolę.");
+        otherRole.setCustomValidity(document.documentElement.lang === "en" ? "Enter your role." : "Podaj swoją rolę.");
         otherRole.reportValidity();
         return;
       }
