@@ -63,6 +63,12 @@
       line-height: 1.15;
       animation: reveal-title .9s .35s ease-out both;
     }
+    .welcome-description {
+      max-width: 520px;
+      margin: 16px auto 0;
+      color: #536177;
+      line-height: 1.6;
+    }
     .enter {
       position: absolute;
       bottom: max(40px, env(safe-area-inset-bottom));
@@ -96,6 +102,7 @@
     }
     :root[data-theme="dark"] { color-scheme: dark; color: #e8edf7; background: #101725; }
     [data-theme="dark"] .welcome { background: radial-gradient(ellipse at 50% 42%, #1b2536 0%, #101725 70%); }
+    [data-theme="dark"] .welcome-description { color: #c1ccdc; }
     [data-theme="dark"] .enter { color: #c1ccdc; }
     [data-theme="dark"] .enter:hover { color: #a9c1ff; }
     [data-theme="dark"] .welcome:focus-visible { outline-color: #b6cbff; }
@@ -112,6 +119,7 @@
       <div class="welcome-brand">
         <span class="mark-area"><span class="mark-motion"><span class="mark-spin"><img class="welcome-mark" src="logo-mark.svg" alt=""></span></span></span>
         <h1>Agile Health Check</h1>
+        <p class="welcome-description">Pomaga zespołom i menedżerom rozmawiać o tym, co działa dobrze, a co można poprawić.</p>
       </div>
       <span class="enter"><span class="enter-label">Kliknij w dowolnym miejscu</span> <span class="enter-arrow" aria-hidden="true">→</span></span>
     </a>
@@ -119,6 +127,7 @@
   <script>
     if (document.documentElement.lang === 'en') {
       document.querySelector('.welcome').setAttribute('aria-label', 'Enter — choose a survey');
+      document.querySelector('.welcome-description').textContent = 'Helps teams and managers discuss what works well and what could be improved.';
       document.querySelector('.enter-label').textContent = 'Click anywhere';
     }
 
